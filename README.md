@@ -2,8 +2,8 @@
 
 *Run your hand through the meadow.*
 
-Sweep a finger or mouse through a sunlit field and the grass bends, flattens and turns gold under your
-touch, then slowly grows back. Fill the meter and the field blooms, opening the next one, across fifteen
+Sweep a finger or mouse through a sunlit field and the grass bends and glows gold under your
+touch, then slowly fades back to fresh green, ready to sweep again. Fill the meter and the field blooms, opening the next one, across fifteen
 fields from morning to sunset. On the way you meet the bugs who live there: grumpy ants, bees and wasps
 that glow red before they nip, and friendly ladybugs, butterflies, caterpillars and snails you can say
 hello to and collect in your Bug Garden. No timer you can fail, no game over.
@@ -21,7 +21,7 @@ each with its own mix of grass and its own bugs.
 | | |
 |---|---|
 | ![Field 6, The Garden Corner, with a ladybug and a grumpy ant](media/screenshots/field-6.jpg) | ![Field 15, Sunset Meadow, at golden hour](media/screenshots/field-15.jpg) |
-| **Morning to golden hour.** Each time of day has its own painted surroundings and music. | **Five kinds of grass.** Tall grass is worth more, short grass springs back fast, stiff grass needs a second stroke. |
+| **Morning to golden hour.** Each time of day has its own painted surroundings and music. | **Five kinds of grass.** Tall grass is worth more, short grass is green again fast, stiff grass needs a second stroke. |
 | ![A bee glowing red as a finger sweeps close](media/screenshots/phone-field-12.jpg) | ![The meadow map from morning to sunset](media/screenshots/map.jpg) |
 | **Grumpy bugs** glow red and get grumpier each time you pass. Steer away, or they nip a little energy. | **The meadow map.** Replay any field for a better score or to touch every blade. |
 | ![The Bug Garden under a glass bell jar](media/screenshots/garden.jpg) | ![The dusk ending with fireflies](media/screenshots/ending.jpg) |
@@ -29,10 +29,10 @@ each with its own mix of grass and its own bugs.
 
 ## How to play
 
-- **Sweep:** drag across the field: hold the mouse button and move, or drag one finger. Standing grass
+- **Sweep:** drag across the field: hold the mouse button and move, or drag one finger. Green grass
   gives energy; the gold trail shows where you've been.
 - **Say hello:** click or tap a ladybug, butterfly, caterpillar or snail.
-- **Moves** (from field 6): **Ring** calms grumpy bugs in a circle, **Line** flattens stiff grass in one
+- **Moves** (from field 6): **Ring** calms grumpy bugs in a circle, **Line** sweeps stiff grass in one
   stroke, **Full Clear** touches every blade at once. Arm one from the toolbar (or press 1, 2, 3), then
   press the field. A move sweeps the grass it covers and costs about what that grass is worth.
 - **Pause:** Esc or P, or the pause button. **Mute:** M, or the speaker button.
