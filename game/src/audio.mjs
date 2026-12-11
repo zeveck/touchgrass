@@ -167,6 +167,9 @@ class Audio {
     this._emit();
   }
 
+  // A controller's button (no event of its own): start, or start again.
+  wake() { this._unlock(); this._resume(); }
+
   // Called on every gesture (and when the page shows again): kept for good,
   // so sound always comes back after an interruption. Cheap when running.
   _resume() {

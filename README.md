@@ -36,6 +36,18 @@ each with its own mix of grass and its own bugs.
   stroke, **Full Clear** touches every blade at once. Arm one from the toolbar (or press 1, 2, 3), then
   press the field. A move sweeps the grass it covers and costs about what that grass is worth.
 - **Pause:** Esc or P, or the pause button. **Mute:** M, or the speaker button.
+- **With a controller:** plug in a PS5 controller (USB or Bluetooth) and press any button; it works best in
+  Chrome or Edge. Other controllers work too, and the game shows each one's own button names.
+
+  | | |
+  |---|---|
+  | Left stick or d-pad | Move your hand, or move through menus |
+  | Hold ✕, R1 or R2 | Touch the grass |
+  | ✕ | Say hello to the friendly bug under your hand; pick in menus |
+  | □, △, L1 | Ring, Line, Full Clear: then hold ✕ to aim and let go |
+  | ○ | Put a move away; back |
+  | Options, Create | Pause, sound on or off |
+
 - On a phone, hold it either way up. You can install it from your browser's menu to play full screen,
   even offline.
 - Found a bug? Pause and pick "Report a bug", or press Ctrl+Shift+F (you'll need a GitHub account).

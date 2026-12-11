@@ -17,6 +17,8 @@ import { reducedMotion } from '../prefs.mjs';
 import { audio } from '../audio.mjs';
 import { TitleToy } from '../render/titletoy.mjs';
 import { el, button, sceneBackdrop } from './dom.mjs';
+import { hoverSupported } from '../prefs.mjs';
+import { pad } from '../input/gamepad.mjs';
 
 export function muteButton(testid) {
   const b = el('button', 'btn icon mute-btn');
@@ -95,6 +97,9 @@ export function renderTitle(root, app) {
   const gallery = link('title-link-gallery', 'https://synapticnoise.com/', 'synapticnoise.com', 'More games at synapticnoise.com', 'link-gallery');
   const repo = link('title-link-repo', 'https://github.com/zeveck/touchgrass', 'GitHub', 'Touch Grass on GitHub: how it was made', 'link-repo');
   screen.append(bg.el, cv, top, actions, corner, gallery, repo);
+  // Browsers show a game a controller only once it's pressed (padplay.mjs
+  // takes this away when it is).
+  if (hoverSupported() && !pad.seen) screen.append(el('p', 'title-pad', 'Controller? Press any button'));
   root.append(screen);
 
   const toy = new TitleToy(cv, { reduced: reducedMotion });

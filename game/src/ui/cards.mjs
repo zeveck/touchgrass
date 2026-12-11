@@ -20,7 +20,8 @@ function button(label, testid, onClick, primary = false) {
 
 import { bugPortrait } from '../render/bugs.mjs';
 import { fmtScore, fmtTime } from '../sim/score.mjs';
-import { hintFoot, forInput, howtoArt } from '../hints.mjs';
+import { hintFoot, forInput, forPad, howtoArt } from '../hints.mjs';
+import { say } from '../input/gamepad.mjs';
 
 // A hint card's picture, built from in-game art: grass tufts, bug sprites,
 // move icons, and the ghost hand over a little swatch of grass.
@@ -138,7 +139,7 @@ export class Cards {
   // pause card instead of only dismissing the hint.
   showHint(hint, onDismiss, input = 'touch', pause = null) {
     const card = el('div', 'card card-hint');
-    card.append(hintArt(hint.art), el('h2', 'card-title', hint.title), el('p', 'card-sub hint-text', forInput(hint.text, input)));
+    card.append(hintArt(hint.art), el('h2', 'card-title', hint.title), say(el('p', 'card-sub hint-text'), forInput(hint.text, input), forPad(hint.text)));
     const row = el('div', 'card-actions');
     let done = false;
     const dismiss = () => {
@@ -161,7 +162,7 @@ export class Cards {
     };
     row.append(button('Got it', 'btn-hint-ok', dismiss, true));
     card.append(row);
-    card.append(el('p', 'card-foot', hintFoot(input)));
+    card.append(say(el('p', 'card-foot'), hintFoot(input), 'Press {bottom} to play'));
     this._open('hint', card);
     this.layer.addEventListener('pointerdown', onDown, true);
     this.dismissHint = dismiss;
@@ -181,7 +182,7 @@ export class Cards {
       li.append(hintArt(howtoArt(h.art)));
       const txt = el('div', 'howto-text');
       // The general line, not the card's words about the field it opened on.
-      txt.append(el('strong', '', h.howtoTitle || h.title), el('span', '', forInput(h.howto || h.text, input)));
+      txt.append(el('strong', '', h.howtoTitle || h.title), say(el('span', ''), forInput(h.howto || h.text, input), forPad(h.howto || h.text)));
       li.append(txt);
       return li;
     });
@@ -319,7 +320,7 @@ export class Cards {
     card.append(el('p', 'card-kicker', 'Guest challenge'), el('h2', 'card-title', `Before ${fieldName}`));
     const ul = el('ul', 'checklist');
     ul.setAttribute('data-testid', 'checklist');
-    for (const t of items) ul.append(el('li', '', forInput(t, input)));
+    for (const t of items) ul.append(say(el('li', ''), forInput(t, input), forPad(t)));
     card.append(ul);
     const row = el('div', 'card-actions');
     let done = false;

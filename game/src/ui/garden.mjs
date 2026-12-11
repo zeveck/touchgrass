@@ -16,6 +16,7 @@ import { CRAWL_URLS } from '../render/titletoy.mjs';
 import { reducedMotion } from '../prefs.mjs';
 import { el, button, svg, BACK_SVG, HEART_SVG, fmtDate } from './dom.mjs';
 import { openModal, closeModal } from './modal.mjs';
+import { say } from '../input/gamepad.mjs';
 
 export const FRIENDS = Object.freeze(['ladybug', 'butterfly', 'caterpillar', 'snail']);
 export const NOTES = Object.freeze({
@@ -251,7 +252,11 @@ function showFriend(sp, entry) {
   } else {
     card.append(el('p', 'card-sub', 'Not met yet'));
     const f = firstFieldOf(sp);
-    if (f) card.append(el('p', 'friend-note', `One lives in ${getLevel(f).name} (field\u00a0${f}). ${typeof matchMedia === 'function' && !matchMedia('(pointer: coarse)').matches ? 'Click' : 'Tap'} it there to say hello.`));
+    if (f) {
+      const where = `One lives in ${getLevel(f).name} (field\u00a0${f}).`;
+      const verb = typeof matchMedia === 'function' && !matchMedia('(pointer: coarse)').matches ? 'Click' : 'Tap';
+      card.append(say(el('p', 'friend-note'), `${where} ${verb} it there to say hello.`, `${where} Press {bottom} on it there to say hello.`));
+    }
   }
   const row = el('div', 'card-actions');
   row.append(button('Close', 'btn-friend-close', () => closeModal(), { primary: true }));

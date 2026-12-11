@@ -11,6 +11,7 @@
 
 import { STAND_H } from '../sim/grid.mjs';
 import { priceLabel } from '../sim/moves.mjs';
+import { padOn } from '../input/gamepad.mjs';
 
 const RING_S = 0.38;      // shock-wave out to the Ring's edge
 const LINE_S = 0.9;       // breeze trail
@@ -41,7 +42,7 @@ export function previewLabel(armed, price) {
   if (armed === 'line' && !price.area.cells.length) return 'Drag over the field';
   const v = price.affordable ? priceLabel(price.lossFrac, { exact: true })
     : `needs ${Math.max(1, Math.round(price.frac * 100))}%`;
-  return armed === 'clear' ? `Full Clear ${v}: tap the field` : v;
+  return armed === 'clear' ? `Full Clear ${v}: ${padOn() ? 'touch' : 'tap'} the field` : v;
 }
 
 // Soft light over the standing cells a move would flatten.

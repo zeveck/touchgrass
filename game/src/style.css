@@ -1179,3 +1179,119 @@ gh-feedback { font-family: "Nunito", -apple-system, "Segoe UI", sans-serif; }
 @media (max-width: 480px), (max-height: 480px) {
   .title-link { font-size: 11px; padding: 2px 7px; bottom: calc(6px + env(safe-area-inset-bottom)); }
 }
+
+/* ---- controllers (input/padplay.mjs): nothing here shows without one ---- */
+.pad-only, .pad-b.corner { display: none !important; }
+body.pad-on .pad-only { display: revert !important; }
+body.pad-on .no-pad, body.pad-on .move-key { display: none !important; }
+body.pad-on, body.pad-on * { cursor: none !important; }
+.title-pad {
+  position: absolute;
+  left: 50%;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 1;
+  margin: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(251, 243, 223, 0.72);
+  color: #4a4a40;
+  font: 600 13px/1.2 "Nunito", sans-serif;
+  white-space: nowrap;
+}
+@media (max-width: 480px) { .title-pad { bottom: calc(36px + env(safe-area-inset-bottom)); } }
+@media (max-width: 480px), (max-height: 480px) { .title-pad { font-size: 11px; padding: 2px 7px; } }
+
+/* A button: PlayStation's shapes, or its letter or name. */
+.pad-b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 1.5em;
+  height: 1.5em;
+  border-radius: 0.75em;
+  background: var(--ink);
+  color: #fff;
+  font: 800 0.86em/1 "Nunito", sans-serif;
+  vertical-align: middle;
+  pointer-events: none;
+}
+.pad-b.wide { padding: 0 0.5em; }
+.pad-b svg { width: 1.15em; height: 1.15em; display: block; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+body.pad-on .pad-b.corner { display: inline-flex !important; position: absolute; top: -9px; right: -9px; font-size: 13px; border: 1.5px solid #fff; z-index: 2; }
+.pad-host { position: relative; }
+body.pad-on .hud .pad-b.corner { top: auto; bottom: -11px; right: 50%; transform: translateX(50%); font-size: 11px; }
+
+.pad-focus {
+  outline: 4px solid #ffc933 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 3px var(--ink) !important;
+}
+.seg.pad-focus { outline-offset: -6px !important; box-shadow: inset 0 0 0 2px var(--ink) !important; }
+.set-slider.pad-focus { border-radius: 16px; }
+.garden-friend.pad-focus, .map-token.pad-focus { border-radius: 50%; }
+
+/* The hand. Its fingertip, (80, 14) of 192 in the art, is on the spot. */
+.pad-hand { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 3; pointer-events: none; }
+.pad-hand[hidden] { display: none; }
+.pad-ring {
+  position: absolute;
+  left: calc(-1 * var(--r)); top: calc(-1 * var(--r));
+  width: calc(2 * var(--r)); height: calc(2 * var(--r));
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid rgba(251, 243, 223, 0.95);
+  box-shadow: 0 0 0 1.5px rgba(43, 42, 38, 0.55), inset 0 0 0 1px rgba(43, 42, 38, 0.3);
+}
+.pad-hand img {
+  position: absolute;
+  --h: clamp(52px, calc(2.1 * var(--r)), 84px);
+  width: var(--h); height: var(--h);
+  left: calc(var(--h) * -0.417); top: calc(var(--h) * -0.073);
+  max-width: none;
+  transform: translate(3px, -8px) scale(1.06);
+  filter: drop-shadow(-3px 9px 4px rgba(30, 32, 24, 0.4));
+  transition: transform 90ms ease, filter 90ms ease;
+}
+.pad-hand.hello img { opacity: 0.55; }
+.pad-hand.down img { transform: none; filter: drop-shadow(0 1px 1px rgba(30, 32, 24, 0.5)); }
+.pad-hand.down .pad-ring { border-color: #ffc933; background: rgba(255, 214, 110, 0.16); }
+html.reduce-motion .pad-hand img { transition: none; }
+.pad-tip {
+  position: absolute;
+  bottom: calc(var(--r) + 12px);
+  transform: translateX(-50%);
+  width: max-content;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: rgba(251, 243, 223, 0.97);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 15px;
+}
+.pad-tip[hidden] { display: none; }
+.pad-hand.low .pad-tip { bottom: auto; top: 84px; }
+.pad-lost { margin: 2px 0 6px; font-weight: 800; color: #8a2a1c; }
+
+/* Typing a name. */
+.pad-osk {
+  position: fixed;
+  left: 50%; bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 80;
+  box-sizing: border-box;
+  width: min(560px, calc(100% - 16px));
+  padding: 10px;
+  border-radius: 18px;
+  border: 2px solid var(--ink);
+  background: var(--sky-cream) url("../assets/textures/paper.jpg") center / 512px repeat;
+  box-shadow: 0 10px 30px rgba(43, 42, 38, 0.4);
+  color: var(--ink);
+}
+.osk-text { min-height: 1.4em; margin: 0 0 8px; padding: 4px 12px; border-radius: 10px; border: 2px solid var(--ink); background: #fff; font-weight: 800; white-space: pre; }
+.osk-row { display: flex; justify-content: center; gap: 5px; margin-top: 5px; }
+.osk-row button { flex: 1 1 0; min-width: 0; min-height: 38px; padding: 0 2px; border-radius: 9px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); font-weight: 800; }
+.osk-row .wide { display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 13px; }
+.osk-row .pad-focus { outline-offset: 0 !important; box-shadow: none !important; background: #fff4c9; }

@@ -101,6 +101,15 @@ export function forInput(text, input) {
     .replace(/lift your finger/g, 'let go');
 }
 
+// ...and for a controller's hand. {bottom} is drawn as the button.
+export function forPad(text) {
+  return text
+    .replace(/\bDrag across the (field|grass) to sweep it\./g, 'Hold {bottom} or {r2} and move the left stick to sweep the $1.')
+    .replace(/\bTap\b/g, 'Press {bottom} on').replace(/\btap\b/g, 'press {bottom} on')
+    .replace(/your finger comes close/g, 'your hand comes close')
+    .replace(/lift your finger/g, 'let go');
+}
+
 // "How to play": every hint seen so far, in field order (shown with each
 // hint's general `howto` line, not the field's card text).
 export function hintsSeenList(seen) {

@@ -8,7 +8,7 @@
 const VERSION = '__BUILD__';
 const FILES = [/*__FILES__*/];
 const PREFIX = 'touchgrass-';
-const LOCAL_VERSION = 'local-m4-2';
+const LOCAL_VERSION = 'local-m4-3';
 const LOCAL_FILES = [
   'apple-touch-icon.png',
   'assets/audio/amb-dusk.mp3',
@@ -104,6 +104,9 @@ const LOCAL_FILES = [
   'src/game.mjs',
   'src/haptics.mjs',
   'src/hints.mjs',
+  'src/input/gamepad.mjs',
+  'src/input/hand.mjs',
+  'src/input/padplay.mjs',
   'src/input/pointer.mjs',
   'src/input/tap.mjs',
   'src/loop.mjs',

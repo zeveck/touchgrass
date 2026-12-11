@@ -13,6 +13,7 @@ import {
 import { audio } from '../audio.mjs';
 import { el, button, svg, BACK_SVG } from './dom.mjs';
 import { openModal, closeModal, toast } from './modal.mjs';
+import { pad, padOn, say } from '../input/gamepad.mjs';
 
 function row(label, control, { id, note } = {}) {
   const r = el('div', 'set-row');
@@ -108,7 +109,7 @@ export function renderSettings(root, app) {
   panel.append(sound);
 
   const play = el('section', 'set-group set-play');
-  if (hapticsSupported()) {
+  if (hapticsSupported() || padOn()) {
     play.append(row('Haptics', toggle('set-haptics', st.haptics, (v) => setSetting('haptics', v), 'Haptics'), { note: 'A little buzz on strokes, hellos and nips' }));
   }
   play.append(row('Reduced motion', segmented('set-motion', [['auto', 'Auto'], ['off', 'Off'], ['on', 'On']], st.motion, (v) => setSetting('motion', v)),
@@ -144,7 +145,12 @@ export function renderSettings(root, app) {
   const lines = ['Drag: sweep the grass', '1, 2, 3: arm a move', 'Esc or P: pause', 'M: sound on or off'];
   if (window.gameReport?.shown()) lines.push('Ctrl+Shift+F: report a bug');
   for (const t of lines) keys.append(el('li', '', t));
-  if (!(typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches)) more.append(el('p', 'set-label', 'Keys'), keys);
+  if (!(typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches)) {
+    more.append(el('p', 'set-label no-pad', 'Keys'), keys);
+    keys.classList.add('no-pad');
+  }
+  // With a controller in hand, its buttons instead (style.css, .pad-on).
+  more.append(el('p', 'set-label pad-only', 'Controller'), padKeys());
   const clear = button('Clear data', 'btn-clear-data', () => confirmClear(app), { cls: 'btn-danger' });
   more.append(clear);
   panel.append(more);
@@ -162,6 +168,16 @@ export function renderSettings(root, app) {
   root.append(screen);
   back.setAttribute('data-autofocus', '');
   return () => closeModal(true);
+}
+
+function padKeys() {
+  const ul = el('ul', 'set-keys pad-only');
+  ul.setAttribute('data-testid', 'set-pad');
+  const lines = ['Left stick: move your hand', 'Hold {bottom}, {r1} or {r2}: touch the grass', '{bottom} on a friendly bug: say hello',
+    '{left} {top} {l1}: arm a move, {right}: put it away', '{options}: pause, {create}: sound on or off'];
+  if (pad.connected && !pad.standard) lines.push('Controllers work best in Chrome or Edge');
+  for (const t of lines) ul.append(say(el('li'), '', t));
+  return ul;
 }
 
 function confirmClear(app) {

@@ -141,18 +141,18 @@ progress, not scrubbing one patch, and they never stall a quick player.
 **Phone orientation:** either. The HUD and toolbar are placed first, inside the safe-area insets, and the
 field fills what's left, so they never cover it.
 
-| Action | Mouse / keyboard | Touch |
-|---|---|---|
-| Sweep grass | Hold the left button and drag over the field. Optional: **Sweep by hovering** in Settings (off by default) | Drag one finger over the field. The first finger wins and extra fingers are ignored (kept). |
-| Say hello to a friendly bug (pet it) | Click it | Tap it |
-| Arm a move | Click Ring / Line / Clear in the toolbar, or press **1 / 2 / 3** | Tap the toolbar button (64 px, cost shown under the icon) |
-| Use an armed Ring | Press on the field to show the ring, drag to aim, release to fire | Same |
-| Use an armed Line | Drag along the field. The corridor shows as you drag and fires on release | Same |
-| Use an armed Clear | Click the field | Tap the field |
-| Cancel an armed move | Click the armed button again, press **Esc**, or wait 5 s away from the field | Tap the armed button again, or wait 5 s |
-| Pause | **Esc** (when no move is armed) or **P**, or the pause button, also while a hint card is up | Pause button (48 px), also while a hint card is up |
-| Mute / unmute | **M**, or the speaker button | Speaker button beside pause |
-| Menus | Click; **Tab / Enter / Space** move between and press focused buttons | Tap |
+| Action | Mouse / keyboard | Touch | Gamepad |
+|---|---|---|---|
+| Sweep grass | Hold the left button and drag over the field. Optional: **Sweep by hovering** in Settings (off by default) | Drag one finger over the field. The first finger wins and extra fingers are ignored (kept). | Left stick or d-pad moves the hand; hold the bottom button (✕), R1 or R2 to touch. With **Sweep by hovering** on, no button needed |
+| Say hello to a friendly bug (pet it) | Click it | Tap it | Hand on it, press the bottom button (✕). The hand waits while the press could be a hello |
+| Arm a move | Click Ring / Line / Clear in the toolbar, or press **1 / 2 / 3** | Tap the toolbar button (64 px, cost shown under the icon) | Ring: left button (□). Line: top button (△). Full Clear: L1 |
+| Use an armed Ring | Press on the field to show the ring, drag to aim, release to fire | Same | Hold ✕, R1 or R2 to show the ring, stick to aim, let go to fire |
+| Use an armed Line | Drag along the field. The corridor shows as you drag and fires on release | Same | Hold ✕, R1 or R2 and move the hand, let go to fire |
+| Use an armed Clear | Click the field | Tap the field | Press ✕, R1 or R2 |
+| Cancel an armed move | Click the armed button again, press **Esc**, or wait 5 s away from the field | Tap the armed button again, or wait 5 s | The right button (○), or the armed button again |
+| Pause | **Esc** (when no move is armed) or **P**, or the pause button, also while a hint card is up | Pause button (48 px), also while a hint card is up | Options |
+| Mute / unmute | **M**, or the speaker button | Speaker button beside pause | Create |
+| Menus | Click; **Tab / Enter / Space** move between and press focused buttons | Tap | Stick or d-pad moves the highlight, ✕ presses it, ○ goes back; names are typed on an on-screen keyboard |
 
 - **Tap or sweep.** A press that starts on a friendly bug's pet area waits to see what it is. Released within
   **350 ms** after moving less than **14 px** in total, it's a pet. Anything else turns into a sweep from the
@@ -180,6 +180,10 @@ field fills what's left, so they never cover it.
   the body and canvas, `overscroll-behavior: none` on `html` and `body`, `user-select: none`,
   `-webkit-touch-callout: none`, and `contextmenu` is prevented on the field. This stops pans,
   pull-to-refresh and the iOS long-press menu.
+- **The controller's hand** (`input/hand.mjs`) is a mouse with its button held, so every rule here is the same for
+  it. Full tilt crosses the field in about a second and a half on any screen, half a push is a third of that, and a
+  long stroke picks up to 40% more: the whole speed bonus is for long sure strokes. Letting go lifts the hand, to
+  cross a grumpy bug or sweep stiff grass again. Unplugged, the game pauses.
 - **Keyboard:** Esc cancels an armed move first. Only when nothing is armed does it pause.
 
 ## Structure and difficulty

@@ -10,6 +10,7 @@
 6. "This is mostly good, except the grass looks like my touching it is hurting it rather than improving it. I thought the grass would turn gold in a positive way, but as it is it looks like my touching it turns it to crab grass."
 7. "But it may be the \"lies down when you sweep it\" is what makes it look like it died back. It seems like why you used a squat graphic that looks like crab grass?"
 8. `/gamegen:gamegen --fix all --publish --no-confirm --out touchgrass` (2026-12-08) — #3: "Grass grows back" (https://github.com/zeveck/touchgrass/issues/3)
+9. `--gamepad` (2026-12-11) — "Do --gamepad everywhere"
 
 ## Settings
 
@@ -28,6 +29,7 @@
 - No-confirm: yes (this run)
 - Share design: page
 - 3D: no
+- Gamepad: yes
 - Making-of: on (from `.env` default `GAMEGEN_MAKING_OF=on`)
 - Publish defaults (from `.env`): domain synapticnoise.com, gallery zeveck/synapticnoise
 - Credit: Rich Conlan (from GAMEGEN_CREDIT)
@@ -77,4 +79,5 @@ Art sheet: https://synapticnoise.com/plans/touch-grass/art/ (built from .gamegen
 ## Changes after publishing
 
 - 2026-11-21, requests 6-7: touched grass never lies down; it glows gold while it rests, turns green when ready, and keeps a tiny blossom for the field (rendering only; rules and pacing unchanged). Before/after in design/screenshots/gold-change/. Republished.
+- 2026-12-11, request 9 (`--gamepad`): the whole game on a controller. The stick moves the hand, holding ✕ (or R1, R2) touches the grass, as a held mouse button does (game/src/input/{gamepad,hand,padplay}.mjs). Nothing changes without a controller, except "Controller? Press any button" on the title. Published.
 - 2026-12-08, request 8 (fix #3): the words now match the glowing grass: field 2's card "Gold, then green again", "green grass" fills the meter, short clover turns green again fast / tall grass slowly, page description and README too (f763782). Tests: node --test test/**/*.test.mjs 186/186; npx playwright test --project=chromium 53/53; mobile-safari not run (WebKit's system libraries missing in this container). Cards checked at desktop, phone and landscape. Fresh review: no problems. pages.yml moved to the two-job template. Republished; issue closed by the push.

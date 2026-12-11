@@ -7,6 +7,8 @@
 // Elements are built once and only updated when their value changes, so
 // buttons never get replaced under the pointer.
 
+import { withButtons } from '../input/gamepad.mjs';
+
 const RING_R = 15;
 const RING_C = 2 * Math.PI * RING_R;
 
@@ -185,7 +187,7 @@ export class Hud {
   }
 
   showToast(text, ms = 2600) {
-    this.toast.textContent = text;
+    this.toast.replaceChildren(...withButtons(text));   // ({bottom}: a controller's button)
     this.toast.classList.add('show');
     clearTimeout(this.toastTimer);
     this.toastTimer = setTimeout(() => this.toast.classList.remove('show'), ms);

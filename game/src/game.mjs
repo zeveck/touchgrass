@@ -34,6 +34,7 @@ import { scoreOf } from './sim/score.mjs';
 import { reducedMotion as prefReduced, getSettings } from './prefs.mjs';
 import { SWEEP_IDLE_S } from './sim/world.mjs';
 import { go } from './nav.mjs';
+import { pad, padOn } from './input/gamepad.mjs';
 import { FADE_MS } from './ui/screens.mjs';
 import { ENDING_FADE_MS } from './ui/ending.mjs';
 import { share } from './ui/share.mjs';
@@ -44,6 +45,13 @@ const MOVE_HOWTO = {
   ring: 'Ring: press the field, drag to aim, let go to fire',
   line: 'Line: drag along the field, let go to fire',
   clear: 'Full Clear: tap the field',
+};
+
+// The same with a controller.
+const MOVE_HOWTO_PAD = {
+  ring: 'Ring: hold {bottom} to aim, let go to fire',
+  line: 'Line: hold {bottom} along the field, let go to fire',
+  clear: 'Full Clear: press {bottom}',
 };
 
 // Reduced motion: the Settings choice (Auto follows the system).
@@ -288,9 +296,13 @@ export class Game {
       card: this.cards.kind,
       armed: this.armed,
       guest: !!(this.challenge && this.challenge.guest),
-      input: this.ptype,
+      input: this.inputKind(),
+      ...(padOn() ? { controller: pad.id } : {}),
     };
   }
+
+  // What the player touched last: 'mouse' | 'touch' | 'gamepad'.
+  inputKind() { return padOn() ? 'gamepad' : this.ptype; }
 
   // The field as a PNG (both layers), for the bug report.
   grab() {
@@ -591,7 +603,7 @@ export class Game {
     this.armT = 0;
     audio.play('click');
     // (Full Clear's preview says what to do itself.)
-    if (k !== 'clear') this.hud.showToast(MOVE_HOWTO[k], 2400);
+    if (k !== 'clear') this.hud.showToast((padOn() ? MOVE_HOWTO_PAD : MOVE_HOWTO)[k], 2400);
     else this.hud.hideToast();
     this.hud.announce(`${MOVE_NAMES[k]} armed`);
   }
@@ -1011,7 +1023,8 @@ export class Game {
   // Field 1: a ghost hand glides along a stroke until the first stroke.
   _drawHand(ctx, dpr) {
     const w = this.world;
-    if (this.n !== 1 || w.firstStrokeAt !== null) return null;
+    // (A controller's own hand is on the field, saying how.)
+    if (this.n !== 1 || w.firstStrokeAt !== null || padOn()) return null;
     const img = imageNow(HAND_URL);
     if (!img) return null;
     const L = this.layout;

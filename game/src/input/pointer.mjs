@@ -16,8 +16,13 @@
 // - `mouse` is where a mouse last was over the element (null once it leaves),
 //   button held or not: an armed move doesn't time out while it's aiming.
 //
+// - A controller's hand (padplay.mjs) is one more pointer: padPress, padMove and
+//   padRelease queue what a mouse would, under the same first-wins rule.
+//
 // queue entries: { kind: 'down' | 'move' | 'up' | 'hover' | 'hoverend', x, y,
 // t (s), type, cancel? }; x, y are CSS px relative to the element's top-left.
+
+const PAD = -7;      // the controller's hand, as a pointer id
 
 const reportOpen = () => typeof window !== 'undefined' && !!window.gameReport?.isOpen?.();
 
@@ -125,6 +130,24 @@ export class PointerInput {
   _onCancel(e) { this._end(e, 'cancel'); }
   _onLost(e) { this._end(e, 'lost'); }
   _onBlur() { this._end(null, 'blur'); }
+
+  // The controller's hand, at (x, y) on the element.
+  get padDown() { return this.activeId === PAD; }
+
+  padPress(x, y) {
+    if (!this.enabled || this.activeId !== null) return;
+    this.activeId = PAD;
+    this.activeType = 'mouse';
+    this.stats.down++;
+    this.queue.push({ kind: 'down', x, y, t: performance.now() / 1000, type: 'mouse' });
+  }
+
+  padMove(x, y) {
+    const kind = this.padDown ? 'move' : this.hover && this.enabled && this.activeId === null ? 'hover' : null;
+    if (kind) this.queue.push({ kind, x, y, t: performance.now() / 1000, type: 'mouse' });
+  }
+
+  padRelease() { if (this.padDown) this._end(null, 'up'); }
 
   // Treat the active pointer as released (pause, card shown, field change).
   release() { this._end(null, 'blur'); }

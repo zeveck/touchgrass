@@ -17,6 +17,8 @@ import { Screens } from './ui/screens.mjs';
 import { escapeModal, isModalOpen, toast } from './ui/modal.mjs';
 import { scorecardDataUrl } from './ui/share.mjs';
 import { Game, reportOpen } from './game.mjs';
+import { startPad } from './input/padplay.mjs';
+import { pad } from './input/gamepad.mjs';
 import { LEVELS, LEVEL_COUNT } from './sim/levels.mjs';
 import { STEP } from './loop.mjs';
 import { audio } from './audio.mjs';
@@ -54,7 +56,7 @@ function installDebugHook(game) {
     setState,
     onChange,
     // Detailed state (the screen string stays on `state` for the original e2e).
-    info: () => ({ screen: getState(), ...(game.world ? game.world.summary() : {}), card: game.cards.kind, armed: game.armed, guest: game.guest }),
+    info: () => ({ screen: getState(), ...(game.world ? game.world.summary() : {}), card: game.cards.kind, armed: game.armed, guest: game.guest, input: game.inputKind(), controller: pad.id || null }),
     loadLevel,
     goToLevel: loadLevel,
     levels: () => LEVEL_COUNT,
@@ -180,6 +182,7 @@ function mount() {
     if (e.target instanceof Element && e.target.closest('button, a.btn')) audio.play('tap');
   }, true);
   const devHost = isDevHost();
+  startPad(() => game);     // a controller (before the game, whose loop it feeds)
   const game = new Game({
     tufts: params.get('tufts') === 'code' ? 'code' : 'png',
     // Dev only: ?hints=0 skips hint cards, ?bugs=0 opens fields with no bugs.
