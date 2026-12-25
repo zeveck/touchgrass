@@ -405,7 +405,7 @@ html.reduce-motion .card { animation: none; }
   text-align: center;
   pointer-events: none;
 }
-@media (pointer: coarse) { .move-key { display: none; } }
+@media (pointer: coarse) { html:not(.pc) .move-key { display: none; } }
 .move-btn:active { transform: scale(0.94); }
 .move-btn.disabled { filter: grayscale(0.9); opacity: 0.55; box-shadow: none; }
 .move-btn.armed {

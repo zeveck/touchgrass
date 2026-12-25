@@ -2,6 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <!-- Windows is a computer, whatever its browser says about touch (Chrome there can claim a touchscreen that isn't there, and no mouse): the style rules for phones skip html.pc -->
+    <script>if (/Windows NT/.test(navigator.userAgent)) document.documentElement.classList.add('pc');</script>
     <script>
     // load-retry.js: when the host refuses a file. GitHub Pages (and other hosts) now and then answer a request
     // with an error (a 503, mostly just after an update, about 1 file in 100), and a game that loads many files

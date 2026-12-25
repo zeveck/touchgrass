@@ -31,7 +31,7 @@ import {
   befriend, hintsSeen, markHintSeen, recordResult, setHeadStart, takeHeadStart, readSave,
 } from './storage.mjs';
 import { scoreOf } from './sim/score.mjs';
-import { reducedMotion as prefReduced, getSettings } from './prefs.mjs';
+import { reducedMotion as prefReduced, getSettings, touchFirst } from './prefs.mjs';
 import { SWEEP_IDLE_S } from './sim/world.mjs';
 import { go } from './nav.mjs';
 import { pad, padOn } from './input/gamepad.mjs';
@@ -134,7 +134,7 @@ export class Game {
     this.pendingHint = null;
     this.hint = null;
     this.lastOverlayBox = null;
-    this.ptype = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse';
+    this.ptype = touchFirst() ? 'touch' : 'mouse';
     this.renderMs = 0;
     this.sampleRender = [];
 
@@ -1152,7 +1152,7 @@ export class Game {
   solve(profile = 'average', { pointerType } = {}) {
     if (!this.world) return Promise.reject(new Error('No field loaded'));
     if (!PROFILES[profile]) return Promise.reject(new Error(`Unknown profile ${profile}`));
-    const pt = pointerType || (matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse');
+    const pt = pointerType || (touchFirst() ? 'touch' : 'mouse');
     if (getState() === 'hint') this.dismissHint();
     this.pendingHint = null;
     this.input.release();

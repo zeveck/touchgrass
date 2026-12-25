@@ -13,7 +13,7 @@ import { SPECIES, SPAWNS } from '../sim/insects.mjs';
 import { getLevel } from '../sim/levels.mjs';
 import { bugPortrait } from '../render/bugs.mjs';
 import { CRAWL_URLS } from '../render/titletoy.mjs';
-import { reducedMotion } from '../prefs.mjs';
+import { reducedMotion, touchFirst } from '../prefs.mjs';
 import { el, button, svg, BACK_SVG, HEART_SVG, fmtDate } from './dom.mjs';
 import { openModal, closeModal } from './modal.mjs';
 import { say } from '../input/gamepad.mjs';
@@ -254,7 +254,7 @@ function showFriend(sp, entry) {
     const f = firstFieldOf(sp);
     if (f) {
       const where = `One lives in ${getLevel(f).name} (field\u00a0${f}).`;
-      const verb = typeof matchMedia === 'function' && !matchMedia('(pointer: coarse)').matches ? 'Click' : 'Tap';
+      const verb = typeof matchMedia === 'function' && !touchFirst() ? 'Click' : 'Tap';
       card.append(say(el('p', 'friend-note'), `${where} ${verb} it there to say hello.`, `${where} Press {bottom} on it there to say hello.`));
     }
   }

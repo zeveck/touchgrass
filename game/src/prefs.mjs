@@ -106,10 +106,19 @@ export function watchMotion() {
 // API but nothing to buzz).
 export function hapticsSupported() {
   return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function'
-    && typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+    && touchFirst();
+}
+
+// Windows is a computer, whatever its browser says about touch (Chrome there can claim a touchscreen that isn't
+// there, and no mouse).
+function isWindows() { return typeof navigator !== 'undefined' && /Windows NT/.test(navigator.userAgent); }
+// Fingers are the main way to play here: a phone or tablet.
+export function touchFirst() {
+  return !isWindows() && typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 }
 
 // Hover-sweep is a desktop setting: shown where there's a mouse or trackpad.
 export function hoverSupported() {
+  if (isWindows()) return true;
   return typeof matchMedia === 'function' && matchMedia('(any-hover: hover) and (any-pointer: fine)').matches;
 }

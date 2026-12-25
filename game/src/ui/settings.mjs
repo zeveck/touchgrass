@@ -8,7 +8,7 @@
 import { go } from '../nav.mjs';
 import { clearSave } from '../storage.mjs';
 import {
-  getSettings, setSetting, reloadSettings, hapticsSupported, hoverSupported, NAME_MAX, cleanName,
+  getSettings, setSetting, reloadSettings, hapticsSupported, hoverSupported, touchFirst, NAME_MAX, cleanName,
 } from '../prefs.mjs';
 import { audio } from '../audio.mjs';
 import { el, button, svg, BACK_SVG } from './dom.mjs';
@@ -145,7 +145,7 @@ export function renderSettings(root, app) {
   const lines = ['Drag: sweep the grass', '1, 2, 3: arm a move', 'Esc or P: pause', 'M: sound on or off'];
   if (window.gameReport?.shown()) lines.push('Ctrl+Shift+F: report a bug');
   for (const t of lines) keys.append(el('li', '', t));
-  if (!(typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches)) {
+  if (!touchFirst()) {
     more.append(el('p', 'set-label no-pad', 'Keys'), keys);
     keys.classList.add('no-pad');
   }
