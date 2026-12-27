@@ -471,13 +471,23 @@ test('report: hidden until a repo is set', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('report: the pause button opens the form; game keys stay out of it; submit opens GitHub; the shortcut works', async ({ page, browserName }) => {
+test('report: the pause button opens the form; game keys stay out of it; submit sends it to the report server; the shortcut works', async ({ page, browserName }) => {
   const errors = watchErrors(page);
   await page.addInitScript(() => {
     window.__opened = [];
     window.open = (u) => (window.__opened.push(u), {});
+    // The report server is a stand-in: a test never sends a report.
+    window.__sent = [];
+    const real = window.fetch.bind(window);
+    window.fetch = async (u, o = {}) => {
+      if (!String(u).endsWith('/feedback')) return real(u, o);
+      const form = o.body instanceof FormData;
+      window.__sent.push({ report: JSON.parse(form ? o.body.get('report') : o.body), shot: form ? o.body.get('screenshot')?.size || 0 : 0 });
+      return new Response(JSON.stringify({ issueNumber: 7, issueUrl: 'https://github.com/test/test/issues/7' }), { status: 201, headers: { 'Content-Type': 'application/json' } });
+    };
     addEventListener('DOMContentLoaded', () => document.getElementById('report')?.setAttribute('repo', 'test/test'));
   });
+  await page.route('**/*.workers.dev/**', (route) => route.abort());
   await page.goto('/?dev=1&level=2&hints=0&bugs=0');
   await expect.poll(() => state(page)).toBe('playing');
   await page.evaluate(() => window.__game.ready());
@@ -494,15 +504,19 @@ test('report: the pause button opens the form; game keys stay out of it; submit 
   expect(await state(page)).toBe('paused');
   expect((await page.evaluate(() => window.__game.audioState())).muted).toBe(false);
   await expect(page.locator('#ghf-title')).toHaveValue('Grass p m 1 stuckpm');
-  // Submit: GitHub's new-issue page with the game's details.
+  // Submit: the report server gets the title, the game's details and a picture; no page opens.
   await page.locator('.submit-btn').click();
-  await expect.poll(() => page.evaluate(() => window.__opened.length)).toBe(1);
-  const url = await page.evaluate(() => window.__opened[0]);
-  expect(url.startsWith('https://github.com/test/test/issues/new?')).toBe(true);
-  const desc = new URL(url).searchParams.get('description') || new URL(url).searchParams.get('body') || '';
-  expect(desc).toContain('Touch Grass');
-  expect(desc).toMatch(/"screen":"paused"/);
-  expect(desc).toMatch(/"field":2/);
+  await expect.poll(() => page.evaluate(() => window.__sent.length)).toBe(1);
+  const { report, shot } = await page.evaluate(() => window.__sent[0]);
+  expect(report.repo).toBe('test/test');
+  expect(report.title).toBe('Grass p m 1 stuckpm');
+  const sent = JSON.stringify(report).replaceAll('\\', '');
+  expect(sent).toContain('Touch Grass');
+  expect(sent).toMatch(/"screen":"paused"/);
+  expect(sent).toMatch(/"field":2/);
+  expect(shot).toBeGreaterThan(5000);
+  await expect(page.locator('.success-text')).toBeVisible();
+  expect(await page.evaluate(() => window.__opened.length)).toBe(0);
   // Escape closes it and leaves the game paused.
   await page.keyboard.press('Escape');
   await formGone(page);

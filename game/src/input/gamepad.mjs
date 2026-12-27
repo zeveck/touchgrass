@@ -33,6 +33,21 @@ export function familyOf(id) {
       : /054c|dualsense|dualshock|playstation|wireless controller/i.test(id) ? 'ps' : 'xbox';
 }
 
+// The controller in use: the last one with a button down or a stick moved, not the first listed. Some
+// computers list one controller twice, and only one of the two ever changes.
+let padIndex = null;
+const lastAxes = {};
+function activePad() {
+  let pads = [];
+  try { pads = [...(navigator.getGamepads?.() || [])].filter((p) => p?.connected); } catch { /* not allowed here */ }
+  // A stick counts when it moves, not where it rests (one can rest off-center).
+  const used = pads.find((p) => p.buttons.some((b) => b.pressed)
+    || p.axes.some((a, i) => Math.abs(a - (lastAxes[p.index]?.[i] ?? a)) > 0.5));
+  for (const p of pads) if (!lastAxes[p.index] || p === used) lastAxes[p.index] = [...p.axes];
+  if (used) padIndex = used.index;
+  return pads.find((p) => p.index === padIndex) || pads[0] || null;
+}
+
 export const pad = {
   id: '', family: 'xbox', standard: true, connected: false, seen: false,
   x: 0, y: 0,            // the left stick (or d-pad), dead zone taken out, length 0..1
@@ -42,8 +57,7 @@ export const pad = {
   // highlight, whether it was used at all, and whether it has just gone.
   poll(ms) {
     const out = { pressed: [], dir: null, used: false, lost: false };
-    let p = null;
-    try { for (const q of navigator.getGamepads?.() || []) if (q && q.connected) { p = q; break; } } catch { /* not allowed here */ }
+    const p = activePad();
     if (!p) {
       out.lost = this.connected;
       this.connected = false; this.held = []; this.stick = null; this.x = this.y = 0;
@@ -91,11 +105,7 @@ export const pad = {
 // A little rumble, where the player's hands are on a controller.
 export function rumble(ms, strength = 0.35) {
   try {
-    for (const q of navigator.getGamepads?.() || []) {
-      if (!q || !q.connected) continue;
-      q.vibrationActuator?.playEffect?.('dual-rumble', { duration: ms, strongMagnitude: strength, weakMagnitude: strength })?.catch?.(() => {});
-      return;
-    }
+    activePad()?.vibrationActuator?.playEffect?.('dual-rumble', { duration: ms, strongMagnitude: strength, weakMagnitude: strength })?.catch?.(() => {});
   } catch { /* not supported */ }
 }
 

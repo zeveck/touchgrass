@@ -301,7 +301,7 @@ function dress() {
 
 // ---- once a frame -----------------------------------------------------------------
 
-let lastScope = '', openedAt = 0, lastT = 0, dressAt = 0;
+let lastScope = '', openedAt = 0, lastT = 0, dressAt = 0, createDown = false;
 
 function scopeChanged(s, t) {
   // A stick still held from the last screen moves nothing here until it's let go.
@@ -337,7 +337,7 @@ function tick(t) {
     setPadOn(false);
     lostNote(true);
   }
-  if (!pad.connected) return;
+  if (!pad.connected) { createDown = false; return; }
   lostNote(false);
   document.querySelector('.title-pad')?.remove();
   const wasOn = padOn();
@@ -345,8 +345,11 @@ function tick(t) {
     setPadOn(true);
     if (r.pressed.length) audio.wake();
   }
-  if (!padOn()) return;
-  if (window.gameReport?.isOpen?.()) { if (r.pressed.includes(BACK)) window.gameReport.close(); return; }
+  if (!padOn()) { createDown = false; return; }
+  // Create acts as it's let go: held for a second, it reports a bug instead (vendor/report.js)
+  if (r.pressed.includes(CREATE)) { r.pressed = r.pressed.filter((i) => i !== CREATE); createDown = true; }
+  if (window.gameReport?.isOpen?.()) { createDown = false; if (r.pressed.includes(BACK)) window.gameReport.close(); return; }
+  if (createDown && !pad.held[CREATE]) { createDown = false; r.pressed.push(CREATE); }
   if (t > dressAt) { dressAt = t + 150; dress(); }
   let s = scopeNow();
   if (!s.root) return;

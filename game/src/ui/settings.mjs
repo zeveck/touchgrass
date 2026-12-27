@@ -175,6 +175,7 @@ function padKeys() {
   ul.setAttribute('data-testid', 'set-pad');
   const lines = ['Left stick: move your hand', 'Hold {bottom}, {r1} or {r2}: touch the grass', '{bottom} on a friendly bug: say hello',
     '{left} {top} {l1}: arm a move, {right}: put it away', '{options}: pause, {create}: sound on or off'];
+  if (window.gameReport?.shown()) lines.push('Hold {create}: report a bug');
   if (pad.connected && !pad.standard) lines.push('Controllers work best in Chrome or Edge');
   for (const t of lines) ul.append(say(el('li'), '', t));
   return ul;

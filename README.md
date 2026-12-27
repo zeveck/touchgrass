@@ -47,10 +47,11 @@ each with its own mix of grass and its own bugs.
   | □, △, L1 | Ring, Line, Full Clear: then hold ✕ to aim and let go |
   | ○ | Put a move away; back |
   | Options, Create | Pause, sound on or off |
+  | Hold Create | Report a bug |
 
 - On a phone, hold it either way up. You can install it from your browser's menu to play full screen,
   even offline.
-- Found a bug? Pause and pick "Report a bug", or press Ctrl+Shift+F (you'll need a GitHub account).
+- Found a bug? Pause and pick "Report a bug", press Ctrl+Shift+F, or hold Create on a controller for a second.
 
 Fill the meter to finish a field. Touch every blade before it fills and the next field starts with a
 head start. You can't lose: a nip takes a little energy and the field carries on. Your progress, best
