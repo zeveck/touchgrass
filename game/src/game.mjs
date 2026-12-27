@@ -200,7 +200,7 @@ export class Game {
         this.root.hidden = true;
         if (this.cards.kind !== 'error') this.cards.close();
       }, ms);
-      if (next === 'title' || next === 'map') this.challenge = null;
+      if (next === 'title' || next === 'map') { this.challenge = null; window.gameReport?.resumed(); }
     }
     if (next !== 'playing') {
       this.disarm();
